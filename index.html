@@ -250,7 +250,7 @@ const D={vi:{
  eKey:'Khóa chưa đúng. Cần khóa công khai (bắt đầu sb_publishable_ hoặc khóa anon).',eSecret:'Đây là khóa bí mật, không được dùng ở đây. Hãy lấy khóa công khai (publishable / anon).',
  eLogin:'Email hoặc mật khẩu chưa đúng.',eMany:'Thử quá nhiều lần. Đợi vài phút rồi thử lại.',eNet:'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',eSrv:m=>`Máy chủ báo lỗi: ${m}`,
  eExp:'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.',eOff:'Tài khoản đã bị khóa. Liên hệ quản trị.',eNone:'Tài khoản chưa được cấp quyền xem. Liên hệ quản trị.',
- loading:'Đang tải…',freshL:(d,l,s)=>`Lượt ghé cuối ${l} · đồng bộ lúc ${s}`,freshBad:(d,s)=>`Dữ liệu chậm, đồng bộ gần nhất lúc ${s}`,never:'chưa có',
+ loading:'Đang tải…',loadKho:'Đang lấy ngày cũ từ kho GitHub…',freshL:(d,l,s)=>`Lượt ghé cuối ${l} · đồng bộ lúc ${s}`,freshBad:(d,s)=>`Dữ liệu chậm, đồng bộ gần nhất lúc ${s}`,never:'chưa có',
  noRows:d=>`Chưa có dữ liệu viếng thăm ngày ${d} trong phạm vi bạn được xem.`,oldData:(e,d)=>`${e} Đang hiện dữ liệu ngày ${d} đã tải trước đó.`,
  nCsv:'Dữ liệu thử, chỉ đọc trong trình duyệt',nLive:'Dữ liệu trực tiếp từ RTM Tower, theo quyền của tài khoản đang đăng nhập',
  all:'Toàn quốc',tab1:'Trong ngày',tab2:'Tuyến MCP',tab3:'Doanh số và tiến độ',tab4:'Cảnh báo',
@@ -305,7 +305,7 @@ const D={vi:{
  eKey:'That key is not valid. Use the public key (starts with sb_publishable_, or the anon key).',eSecret:'That is a secret key and must not be used here. Use the public (publishable / anon) key.',
  eLogin:'Wrong email or password.',eMany:'Too many attempts. Wait a few minutes and try again.',eNet:'Cannot reach the server. Check your connection and try again.',eSrv:m=>`Server error: ${m}`,
  eExp:'Your session has expired. Please sign in again.',eOff:'This account is locked. Contact the administrator.',eNone:'This account has no access yet. Contact the administrator.',
- loading:'Loading…',freshL:(d,l,s)=>`Last visit ${l} · synced at ${s}`,freshBad:(d,s)=>`Data is delayed, last sync at ${s}`,never:'never',
+ loading:'Loading…',loadKho:'Fetching the archived day from GitHub…',freshL:(d,l,s)=>`Last visit ${l} · synced at ${s}`,freshBad:(d,s)=>`Data is delayed, last sync at ${s}`,never:'never',
  noRows:d=>`No visit data for ${d} within your access.`,oldData:(e,d)=>`${e} Showing previously loaded data for ${d}.`,
  nCsv:'Test data, read only in the browser',nLive:'Live data from RTM Tower, limited to the signed-in account\'s access',
  all:'Nationwide',tab1:'Today',tab2:'MCP routes',tab3:'Sales & progress',tab4:'Alerts',
@@ -471,7 +471,19 @@ async function taiDiem(ngay,vt){const thieu=()=>vt.some(r=>!(r.ma_diem_ban in ca
   if(l){cat.m08=true;l.forEach(([ma,ten,lat,lng])=>cat.db[ma]={ma,ten,lat,lng})}
   else{cat.m08=false;if(!cat.het){(await all('diem_ban?select=ma,ten,lat,lng&order=ma')).forEach(x=>cat.db[x.ma]=x);cat.het=true}}
   cat.ngay=ngay;vt.forEach(r=>{if(!(r.ma_diem_ban in cat.db))cat.db[r.ma_diem_ban]=null})}}   // điểm không có trong danh mục: ghi null để khỏi hỏi lại
-async function taiNgay(ngay,het){const cu=!het&&KHO&&KHO.ngay===ngay&&cat.m08?KHO:{},[vt,dh]=await Promise.all([taiBang('vt',ngay,cu.vt),taiBang('dh',ngay,cu.dh)]),k={ngay,vt,dh},a=[...vt.values()].sort((x,y)=>x.id-y.id);
+// Ngày cũ không còn chi tiết trên Supabase: hàm "lich-su" lấy từ kho GitHub, máy chủ lọc theo quyền. Không có thì trả null
+async function taiKho(ngay){if(Date.now()>ses.exp-60e3)await renew();
+ $('frw').className='fresh';$('fresh').textContent=t('loadKho');
+ const call=()=>http('/functions/v1/lich-su?ngay='+ngay,{headers:{Authorization:'Bearer '+ses.at}});let r=await call();if(r.status===401){await renew();r=await call()}
+ if(r.status===401)throw err('eExp');
+ const j=await r.json().catch(()=>({}));if(r.status===404||r.status===503)return null;   // chưa cài phần kho
+ if(!r.ok)throw err('eSrv',`${r.status} ${j.loi||''}`.trim());
+ if(!j.vieng_tham.length&&!j.don_hang.length)return null;
+ j.nhan_su.forEach(([ma,ten])=>{if(!cat.ns[ma])cat.ns[ma]=ten});j.diem_ban.forEach(([ma,ten,lat,lng])=>cat.db[ma]={ma,ten,lat,lng});
+ return[j.vieng_tham,j.don_hang,{ngay,kho:true,vt:j.vieng_tham,dh:j.don_hang}]}
+async function taiNgay(ngay,het){if(!het&&KHO&&KHO.kho&&KHO.ngay===ngay)return[KHO.vt,KHO.dh,KHO];
+ const cu=!het&&KHO&&KHO.ngay===ngay&&cat.m08?KHO:{},[vt,dh]=await Promise.all([taiBang('vt',ngay,cu.vt),taiBang('dh',ngay,cu.dh)]),k={ngay,vt,dh},a=[...vt.values()].sort((x,y)=>x.id-y.id);
+ if(!vt.size&&!dh.size&&ngay<today()){const x=await taiKho(ngay);if(x)return x}
  await taiDiem(ngay,a);return[a,[...dh.values()],k]}
 
 async function loadLive(moi,ep){const my=++seq,ngay=DAY;moi=moi||shown!==ngay;$('rl').disabled=true;
@@ -541,15 +553,18 @@ async function doLogin(e){e.preventDefault();const bt=$('lgS'),fail=x=>{$('lgE')
  catch(x){if(x.code==='eKey'&&!SUPABASE_ANON_KEY){$('lgKw').hidden=false}fail(x)}
  finally{bt.disabled=false;bt.textContent=t('lgS')}}
 // Vào chế độ trực tiếp: kiểm tài khoản còn hiệu lực rồi mới tải dữ liệu
+// ?ngay=2026-01-15: đường dẫn mở thẳng 1 ngày
+const ngayLink=()=>{const v=new URLSearchParams(location.search).get('ngay')||'';return/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&v<today()?v:today()};
+function ghiLink(){try{const u=new URL(location.href);if(DAY===today())u.searchParams.delete('ngay');else u.searchParams.set('ngay',DAY);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
 async function enterLive(){const [tk]=await(await rest(`tai_khoan?select=ten_hien,kich_hoat,vai_tro&user_id=eq.${ses.uid}`)).json();
  if(!tk||!tk.kich_hoat){const c=tk?'eOff':'eNone';signOut();askLogin(c);return}
- LIVE=true;AGG={};KHO=null;VAI=tk.vai_tro;$('tabAd').hidden=VAI!=='master';await taiNguong();if(playing)togglePlay();V=[];O=[];root=null;cat=src=null;DAYS=shown='';DAY=today();follow=true;$('login').hidden=true;
- $('out').title=tk.ten_hien;$('ng').value=$('ng').max=DAY;['ng','rl','out'].forEach(i=>$(i).hidden=false);$('ld').hidden=true;$('empty').style.display='none';
+ LIVE=true;AGG={};KHO=null;VAI=tk.vai_tro;$('tabAd').hidden=VAI!=='master';await taiNguong();if(playing)togglePlay();V=[];O=[];root=null;cat=src=null;DAYS=shown='';DAY=ngayLink();follow=DAY===today();$('login').hidden=true;
+ $('out').title=tk.ten_hien;$('ng').max=today();$('ng').value=DAY;['ng','rl','out'].forEach(i=>$(i).hidden=false);$('ld').hidden=true;$('empty').style.display='none';
  clearInterval(timer);timer=setInterval(tick,REFRESH_MS);await loadLive(true)}
 async function taiNguong(){const g={...NG0};try{(await(await rest('cai_dat?select=khoa,gia_tri')).json()).forEach(r=>{const k=Object.keys(NGK).find(k=>NGK[k]===r.khoa);if(k&&+r.gia_tri>0)g[k]=+r.gia_tri})}catch(e){if(e.code==='eExp')throw e}
  Object.assign(NG,ngOk(g)?g:NG0)}   // không đọc được hoặc giá trị vô lý thì dùng mặc định
 function tick(){if(!LIVE||document.hidden)return;const d=today();$('ng').max=d;
- if(follow&&DAY!==d&&!playing){DAY=$('ng').value=d;return loadLive(true)}   // trang mở qua nửa đêm: chuyển sang ngày mới
+ if(follow&&DAY!==d&&!playing){DAY=$('ng').value=d;ghiLink();return loadLive(true)}   // trang mở qua nửa đêm: chuyển sang ngày mới
  if(LIVE&&!document.hidden&&DAY===today()&&!playing)loadLive(false)}
 function signOut(){if(ses)http('/auth/v1/logout?scope=local',{method:'POST',keepalive:true,headers:{Authorization:'Bearer '+ses.at}}).catch(()=>{});ses=null;sess.set(null)}
 // Rời chế độ trực tiếp: xóa dữ liệu đang giữ trên màn hình
@@ -564,7 +579,7 @@ $('goLive').addEventListener('click',startLive);
 $('out').addEventListener('click',()=>{leaveLive();location.reload()});
 $('rl').addEventListener('click',()=>{AGG={};if(VIEW==='admin'){ADM=null;vAdmin(true)}if(VIEW==='route'||VIEW==='sales')renderView();loadLive(false,true)});   // tải lại thật, kể cả khi chưa có đợt đồng bộ mới (vd vừa nhập mục tiêu, nạp bù ngày cũ)
 $('bnr').addEventListener('click',()=>{if(root&&shown===DAY)loadView();loadLive(false)});
-$('ng').addEventListener('change',e=>{const v=e.target.value;if(!v||v>today()){e.target.value=DAY;return}if(playing)togglePlay();DAY=v;follow=v===today();loadLive(true)});
+$('ng').addEventListener('change',e=>{const v=e.target.value;if(!v||v>today()){e.target.value=DAY;return}if(playing)togglePlay();DAY=v;follow=v===today();ghiLink();loadLive(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-loadedAt>REFRESH_MS)tick()});
 
 // số gốc của 1 nhân viên tại thời điểm T; cấp trên cộng số gốc rồi mới chia
