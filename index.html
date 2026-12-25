@@ -149,7 +149,7 @@ tbody tr:hover td{background:#F4F2FF}tr.sel td,tr.sel:hover td{background:var(--
 /* ===== Các tab nhiều ngày + Cảnh báo ===== */
 .seg button{border:0;background:none;padding:6px 12px;border-radius:8px;color:var(--mute);font:500 13px Inter,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer}.seg button.on{font-weight:600;box-shadow:0 1px 3px rgba(34,28,70,.15)}.seg button:focus-visible{outline:2px solid var(--acc)}
 #pg{flex:1;min-height:0;display:grid;gap:0 1px;background:var(--line)}#pg>.pn{overflow:auto}
-#pg.route{grid-template-columns:minmax(600px,1.1fr) minmax(400px,1.2fr) minmax(240px,.7fr)}#pg.sales{grid-template-columns:minmax(560px,2fr) minmax(320px,1fr)}#pg.alert{grid-template-columns:minmax(520px,2fr) minmax(320px,1fr)}#pg.msg{display:block;background:none;overflow:auto;padding:24px 16px}
+#pg.route{grid-template-columns:minmax(600px,1.1fr) minmax(400px,1.2fr) minmax(240px,.7fr)}#pg.alert{grid-template-columns:minmax(520px,2fr) minmax(320px,1fr)}#pg.msg{display:block;background:none;overflow:auto;padding:24px 16px}
 #pg .bd{padding:14px 18px}#pg .bd h3{margin-bottom:2px}#pg .bd h3:not(:first-child){margin-top:22px}
 #pg .card{max-width:560px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 28px}#pg .card p{margin:8px 0 16px}
 .sw{display:inline-flex;padding:3px;background:var(--raised);border-radius:9px;gap:2px;margin:8px 0}.sw button{border:0;background:none;border-radius:7px;padding:5px 11px;font:500 12px Inter,"Segoe UI",sans-serif;color:var(--mute);cursor:pointer}.sw button.on{background:var(--panel);color:var(--acc);font-weight:600;box-shadow:0 1px 3px rgba(34,28,70,.15)}
@@ -167,7 +167,27 @@ tbody tr:hover td{background:#F4F2FF}tr.sel td,tr.sel:hover td{background:var(--
 .am{margin:10px 0;padding:8px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-size:13px}.am.bad{background:var(--warn-bg);color:var(--warn)}.af ul{padding-left:18px}
 .ax{overflow-x:auto;margin-top:10px}.ax td{height:44px;text-align:left;cursor:default}.ax th{text-align:left}.ax td small{display:block;font-size:11px;color:var(--mute)}.ax td:last-child{text-align:right}#pg a{color:var(--acc)}
 @media (max-width:900px){.af input:not([type=checkbox]),.af select{height:44px;font-size:16px}.af textarea{font-size:16px}}
-@media (max-width:900px){#pg{display:flex;flex-direction:column;gap:8px;background:none;padding:8px 0}#pg>.pn{overflow:visible}#pg>.pn.sc{overflow:auto;max-height:75vh}.sw button,.seg button{min-height:40px}.hc>div{min-height:40px}}
+/* Doanh số: tab phụ dọc bên trái ở MỌI cỡ màn hình (người dùng chốt 2026-12-25) */
+#pg.sales{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 1px;background:var(--line);padding:0}
+.srail{background:var(--panel);padding:10px 8px;display:flex;flex-direction:column;gap:4px;overflow:auto}.srail button{border:0;background:none;border-radius:9px;min-height:44px;padding:6px 10px;display:flex;align-items:center;gap:11px;text-align:left;font:500 13px/1.25 Inter,"Segoe UI",sans-serif;color:var(--mute);position:relative;cursor:pointer}
+.srail button:hover{background:var(--raised)}.srail .on{background:var(--acc-bg);color:var(--acc);font-weight:600}.srail .on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--acc)}.srail svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.srail button:focus-visible,.xb:focus-visible,.ng:focus-visible,.sw button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.spane{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel)}.sbar{flex:none;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}.sbar h2{font-size:16px;margin-right:auto}.sbar .sw{margin:0}
+.sbar select,.sbar input{height:36px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 10px;font:13px Inter,"Segoe UI",sans-serif;color:var(--ink);max-width:260px;min-width:0}.snote{flex:none;padding:6px 14px;font-size:12px;background:var(--note-bg);color:var(--note);max-height:84px;overflow:auto}
+.sbody{flex:1;min-height:0;display:grid;gap:1px;background:var(--line);overflow:auto}.sbody>.pn{overflow:auto}.sbody.s2{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}.sbody.s3{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.sbody.s3 .kpis{grid-column:1/-1}
+.gop th{white-space:nowrap;padding-inline:8px}.gop td{height:42px;padding-inline:8px}.gop th:first-child,.gop td:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}.gop th:first-child{z-index:4}.gop tr.g0 td{font-weight:700;background:var(--raised)}.gop tr.g1 td{font-weight:600}.gop tbody tr:hover td{background:#F4F2FF}.gop tr.sel td,.gop tr.sel:hover td,.gop tr.sel td:first-child{background:var(--acc-bg)}.gop .al{text-align:left}
+.gop tr.c1 td,.gop tr.c2 td{height:34px;background:#F8F7FF;font-size:12.5px}.gop tr.c1 td:first-child{font-weight:600}.gop tr.old td{height:30px;color:var(--mute);font-size:12px;cursor:default}
+.gn{display:flex;align-items:center;gap:7px;padding-left:calc(var(--n)*var(--in,18px))}.gn small{font-weight:400;font-size:11.5px;color:var(--mute)}.xb{width:22px;height:22px;flex:none;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--acc);font:700 14px/1 Inter,sans-serif;padding:0;cursor:pointer}
+.rk{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--acc-bg);color:var(--acc);flex:none}.rk.t{background:#FFE9F4;color:#9C1F62}.rk.u{background:#EEF0F4;color:var(--mute)}
+.up{color:var(--ok)}.dw{color:var(--warn)}.nw{background:var(--acc-bg);color:var(--acc);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600}
+.dg{display:inline-grid;grid-template-columns:32px 32px 76px;align-items:center;vertical-align:middle}.dg>span{height:18px;display:flex;align-items:center}.dg>span:first-child{justify-content:end;border-right:1px solid var(--mute)}.dg>span:last-child{justify-content:end}.dg i,.bl i{height:10px;display:block}.dg>span:first-child i,.bl .z>span:first-child i{background:var(--warn);border-radius:3px 0 0 3px}.dg>span:nth-child(2) i,.bl .z>span:last-child i{background:var(--ok);border-radius:0 3px 3px 0}
+.ng{border:1px solid transparent;background:none;border-radius:8px;padding:2px 8px;text-align:left;display:grid;font:400 12px/1.4 Inter,"Segoe UI",sans-serif;color:var(--ink);cursor:pointer;min-height:36px}.ng:hover,.ng.on{border-color:var(--line2);background:#fff}
+.bl{display:grid;grid-template-columns:minmax(80px,1.4fr) minmax(0,1.5fr) 66px 64px;gap:8px;align-items:center;min-height:32px;border-bottom:1px solid var(--line);width:100%;font-variant-numeric:tabular-nums}.bl[data-go],.bl[data-nh]{cursor:pointer}.bl[data-go]:hover,.bl[data-nh]:hover{background:#F4F2FF}.bl>span:first-child{overflow:hidden;text-overflow:ellipsis}.bl .z{display:grid;grid-template-columns:1fr 1fr}.bl .z>span{display:flex;align-items:center;height:14px}.bl .z>span:first-child{justify-content:end;border-right:1px solid var(--mute)}.bl b,.bl em{text-align:right;white-space:nowrap;font-style:normal}
+@media (max-width:1250px){.sbody.s3{grid-template-columns:1fr 1fr}.sbody.s3 .wide{grid-column:1/-1}}
+@media (max-width:1000px){#pg.sales{grid-template-columns:88px minmax(0,1fr)}.srail{padding:8px 5px}.srail button{flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:11.5px;padding:9px 3px;min-height:60px}.gop{--in:8px}.sbody.s2,.sbody.s3{display:block;overflow:auto}.sbody.s2>.pn:first-child{max-height:50vh}.sbody.s2>.pn,.sbody.s3>.pn{border-bottom:6px solid var(--line)}}
+@media (max-width:900px){#pg.sales{min-height:75vh}#pg.sales .sbody>.pn{max-height:78vh}#pg.sales .sbody.s3>.pn{max-height:none}.srail{position:sticky;top:0;align-self:start}.sbar .sw{max-width:100%;overflow-x:auto}.sbar select,.sbar input{height:44px;font-size:16px;max-width:100%}.xb{width:30px;height:30px}.gn{white-space:normal;line-height:1.2;gap:5px}}
+@media (max-width:600px){#pg.sales{grid-template-columns:66px minmax(0,1fr)}.srail button{font-size:10.5px}.sbar h2{width:100%}.gop td:first-child{max-width:44vw}.gop th:first-child{white-space:normal}.bl{grid-template-columns:minmax(64px,1.2fr) minmax(0,1fr) 52px 54px;gap:5px;font-size:12px}}
+@media (max-width:900px){#pg:not(.sales){display:flex;flex-direction:column;gap:8px;background:none;padding:8px 0}#pg>.pn{overflow:visible}#pg>.pn.sc{overflow:auto;max-height:75vh}.sw button,.seg button{min-height:40px}.hc>div{min-height:40px}}
 </style></head><body>
 <header id="top"><div class="brand"><i>T</i>RTM Control Tower</div>
 <nav class="seg" id="nav"><button class="on" data-v="day" data-i="tab1">Trong ngày</button><button data-v="route" data-i="tab2">Tuyến MCP</button><button data-v="sales" data-i="tab3">Doanh số và tiến độ</button><button data-v="alert" data-i="tab4">Cảnh báo</button><button data-v="admin" id="tabAd" data-i="tab5" hidden>Quản trị</button></nav>
@@ -236,13 +256,18 @@ const D={vi:{
  rT:'Theo cấp, 4 tuần',rSr:'Strike rate',rCmp:'So với chung',rH1:n=>`Có đơn theo tuyến · ${n}`,rH1p:'Mỗi ô là 1 tuyến (nhân viên × thứ), gộp 4 tuần: điểm có đơn ÷ điểm trong tuyến.',rH1g:'Gộp 4 tuần theo thứ. Chọn 1 giám sát trong bảng theo cấp để xem từng tuyến.',rH2:n=>`Từng tuần · ${n}`,wkOf:d=>`Tuần ${d}`,hmW:'Yếu hơn mức chung',hmM:'Ngang mức chung',hmG:'Mạnh hơn mức chung',
  rWeak:'6 tuyến yếu nhất',rStrong:'6 tuyến mạnh nhất',rMin:n=>`Chỉ xếp hạng tuyến có từ ${n} điểm trở lên trong 4 tuần.`,rGrey:'Thanh xám: chưa tính là tuyến yếu / mạnh, vì chênh lệch còn nhỏ hoặc có thể do may rủi khi ít điểm.',rNone:'Chưa đủ dữ liệu để xếp hạng.',
  sk1:'Đã đạt mục tiêu tháng',sk2:'Thời gian đã qua',sk3:'GAP với tiến độ',sk4:'So với tháng trước',sk5:'So với năm trước',skD:(a,b,d)=>`${a} / ${b} ngày bán hàng, hết ${d}`,skMiss:'Thiếu',skOver:'Vượt',skNoT:'Chưa nhập mục tiêu',skNoC:'Kỳ so sánh thiếu dữ liệu',skNo0:'Chưa qua ngày bán hàng nào',skRng:(a,b)=>`${a} đến ${b}`,
+ gT1:'Tổng quan',gT2:'Bảng tăng trưởng',gT3:'Nhãn hàng và SKU',gT4:'Tiến độ mục tiêu',gRail:'Tab phụ',gSc:'Phạm vi xem',gLv:'Xổ đến',gAll:'Tất cả',gDn:'Chỉ SR đang giảm',gSo1:'Xếp theo tên',gSo2:'Giảm nhiều trước',gQ:'Tìm SR theo tên, mã',gH1:'Vùng › ASM › SS › SR › Nhãn › SKU',gH1b:'Vùng › ASM › SS › SR',
+ gH2:'Lũy kế',gH3:'% đạt<br>mục tiêu',gHs:(a,b)=>`So ${a}–${b}`,gHm:'Tăng trưởng<br>tháng trước',gHy:'Tăng trưởng<br>năm trước',gHb:'Nhãn kéo xuống, kéo lên<br>(bấm để xổ ra SKU)',gNv:n=>`${n} NV`,gNew:'Mới',gNo:'chưa đủ số',gNoDn:'Không có nhãn giảm',gNoUp:'Không có nhãn tăng',gNoSp:'Chưa có SKU',gBr:'Nhãn',gDs:'DS',gOff:'ngừng bán',gRest:'Chưa rõ nhãn hàng',gOld:n=>`${n} người chỉ có doanh số năm trước`,gNone:'Không có nhân viên phù hợp',gX:n=>`Xổ ra ${n}`,gXb:'Xổ nhãn hàng và SKU ngay dưới dòng này',noAsm:'Chưa gán ASM',
+ gN12:'Máy chủ chưa có phần tăng trưởng theo ASM và SKU. Cần chạy file 13_tang_truong.sql trên Supabase (làm 1 lần).',gNsp:(a,b)=>`Số theo SKU tháng này mới có ${a} / ${b} ngày bán hàng nên chưa hiện nhãn hàng. Số này được lưu mỗi tối.`,gNsp2:(a,b)=>`Số theo SKU mới có ${a} / ${b} ngày có đơn, nhãn hàng có thể thấp hơn lũy kế.`,gNy:'Trước 03/2026 các đội mới dùng DMS một phần, nên tăng trưởng so năm trước cao hơn thực tế. Nên xem cột tháng trước là chính.',gNv2:v=>`Chưa đủ số năm trước, không so: ${v}.`,gNm2:v=>`Chưa đủ số tháng trước, không so: ${v}.`,gNasm:n=>`${n} giám sát chưa gán ASM.`,
+ gB1:'Đơn vị nào kéo lên, kéo xuống',gB2:'Nhãn hàng nào kéo lên, kéo xuống',gBp:(a,b)=>`Chênh lệch so với ${a}–${b}, triệu đồng. Bấm để xem sâu hơn.`,gW:'Tăng, giảm ở đâu',gW1:'5 nhân viên giảm nhiều nhất',gW2:'5 nhân viên tăng nhiều nhất',gSh:'Tỷ trọng',gD:'Chênh lệch',gG:'Tăng trưởng',gM:'So tháng trước',gY:'So năm trước',gBs:'Nhãn hàng › SKU',gEmpty:'Không có',gPart:'chỉ tính vùng đủ số',
+ xP:['Vùng','ASM','Giám sát','Nhân viên','Mã NV','Nhãn hàng','Mã hàng','Tên hàng','Lũy kế','Cùng kỳ tháng trước','Cùng kỳ năm trước'],lv4:['Toàn quốc','Vùng','ASM','Giám sát','Nhân viên'],
  sT:'Doanh số theo cấp',s1:'Hôm nay',s1d:d=>`Ngày ${d}`,s2:'Lũy kế',s3:'Mục tiêu',s4:'Đạt',s5:'GAP (điểm)',s6:'So tháng trước',s7:'So năm trước',s8:'Cần bán mỗi ngày',sC:(n,m)=>`Doanh số lũy kế tháng ${m} · ${n}`,sCp:n=>`Tỷ đồng trước VAT, theo ngày bán hàng (${n} ngày, trừ Chủ Nhật và ngày lễ)`,sAct:'Thực tế',sPace:'Tiến độ mục tiêu',sGoal:v=>`Mục tiêu ${v} tỷ`,sEnd:'Để về đích',
  sNeed:(d,v,p,a)=>`${d} ngày bán hàng còn lại cần <b>${v} triệu mỗi ngày</b>. ${p} ngày qua trung bình ${a} triệu mỗi ngày.`,sDone:'Đã đạt mục tiêu tháng.',sAvg:(p,a)=>`${p} ngày bán hàng đã qua, trung bình ${a} triệu mỗi ngày.`,sNoT:m=>`Chưa có mục tiêu tháng ${m}. Master nhập ở tab <b>Quản trị</b> thì cột Mục tiêu, Đạt, GAP sẽ hiện số.`,sPart:(n,v)=>`${n} người có doanh số nhưng không có mục tiêu (${v} tỷ). Phần này vẫn nằm trong Lũy kế, nhưng không tính vào % đạt, GAP, cần bán mỗi ngày và biểu đồ.`,npp:'NPP tự đặt',sNpp:v=>`Lũy kế gồm ${v} tỷ do nhà phân phối tự tạo đơn trên web, không gắn nhân viên. Phần này không tính vào % đạt, GAP, cần bán mỗi ngày. Số được cập nhật mỗi tối.`,sMiss:(a,b)=>`Mới có đơn của ${a} ngày trong khi ${b} ngày bán hàng đã qua. Lũy kế, % đạt và GAP đang thấp hơn thực tế, hoặc còn ngày lễ chưa nhập.`,sTip:(d,v)=>`${d}: ${v} tỷ`,
  ak1:'Chưa đi',ak2:'Chậm',ak3:'Hơi chậm',ak4:'Dự báo cuối ngày',ak5:'Ghé dưới 3 phút',akN:'nhân viên',akF:'điểm trong tuyến, theo tốc độ hiện tại',akV:p=>`${p} số lượt ghé`,
  aT:'Đội cần hỗ trợ',a1:'Đã ghé / kế hoạch',a2:'Nên đạt',a3:'Dự báo',a4:'Lượt cuối',a5:'Tình trạng',aNone:t=>`Không có nhân viên chậm lúc ${t}.`,aEarly:'Trước 08:45 chưa tính nhân viên chưa đi.',aM:'Tin nhắn cho giám sát',aMp:'Bấm 1 đội ở bảng để xem tin. Chưa gửi tự động: chép rồi dán vào Zalo.',copy:'Chép tin nhắn',copied:'Đã chép',copyFail:'Không chép được. Hãy bôi đen rồi chép tay.',
  aG:['Chưa bắt đầu','Nhân viên chậm','Dự báo cuối ngày','Tổng kết'],
  mH:(s,d,h,e)=>`${e?'TỔNG KẾT NGÀY':'TÌNH HÌNH ĐỘI'} · ${s}\n${d}, lúc ${h}`,mV:(v,p,e)=>`Đã ghé ${v} / ${p} điểm trong tuyến${e!=null?`, giờ này nên đạt ${e}`:''}.`,mO:o=>`Có đơn: ${o} điểm trong tuyến.`,mF:(f,p)=>`Dự báo cuối ngày: ${f} / ${p}.`,mN:n=>`Cần hỗ trợ ${n} nhân viên:`,mL:h=>h?`lượt cuối ${h}`:'chưa ghé điểm nào',mOk:'Cả đội đúng tiến độ.',
- xR:['Vùng','Giám sát','Nhân viên','Mã NV','Thứ','Tuần (từ ngày)','Kế hoạch','Đã ghé','Có đơn','Có đơn ÷ đã ghé','Có đơn ÷ kế hoạch'],xS:['Cấp','Vùng','Giám sát','Nhân viên','Mã NV','Doanh số trong ngày','Lũy kế','Mục tiêu','% đạt','GAP (điểm)','Cùng kỳ tháng trước','Cùng kỳ năm trước','Cần bán mỗi ngày','Lũy kế của người có mục tiêu'],xA:['Vùng','Giám sát','Nhân viên','Mã NV','Đã ghé','Kế hoạch','Nên đạt','Dự báo cuối ngày','Lượt cuối','Tình trạng'],
+ xR:['Vùng','Giám sát','Nhân viên','Mã NV','Thứ','Tuần (từ ngày)','Kế hoạch','Đã ghé','Có đơn','Có đơn ÷ đã ghé','Có đơn ÷ kế hoạch'],xS:['Cấp','Vùng','ASM','Giám sát','Nhân viên','Mã NV','Doanh số trong ngày','Lũy kế','Mục tiêu','% đạt','GAP (điểm)','Cùng kỳ tháng trước','Cùng kỳ năm trước','Cần bán mỗi ngày','Lũy kế của người có mục tiêu'],xA:['Vùng','Giám sát','Nhân viên','Mã NV','Đã ghé','Kế hoạch','Nên đạt','Dự báo cuối ngày','Lượt cuối','Tình trạng'],
  goLive:'Xem dữ liệu trực tiếp',logout:'Đăng xuất',reload:'Tải lại ngay',retry:'Thử lại',dayTip:'Chọn ngày xem',
  lgQ:'Quên mật khẩu?',mkH1:'Lấy lại mật khẩu',mkD1:'Nhập email đăng nhập. Anh/chị sẽ nhận một thư có đường link để đặt mật khẩu mới.',mkS1:'Gửi thư đặt lại mật khẩu',mkH2:'Đặt mật khẩu mới',mkD2:'Đặt xong, app sẽ tự đăng nhập. Các máy khác phải đăng nhập lại.',mkS2:'Lưu mật khẩu mới',mkP1:'Mật khẩu mới (ít nhất 8 ký tự)',mkP2:'Nhập lại mật khẩu mới',mkB:'Về màn hình đăng nhập',mkW:'Đang xử lý…',
  mkSent:'Nếu email này có tài khoản, thư sẽ đến trong vài phút. Hãy xem cả mục Thư rác. Link chỉ dùng được một lần.',eLink:'Link đặt lại mật khẩu đã hết hạn hoặc đã dùng. Hãy gửi lại thư mới.',ePw2:'Hai lần nhập mật khẩu chưa giống nhau.',ePwS:'Mật khẩu mới phải khác mật khẩu cũ.',ePwW:'Mật khẩu quá dễ đoán hoặc quá ngắn. Hãy chọn mật khẩu khác.',eMail:'Chưa gửi được thư tới email này. Hãy nhờ người quản trị kiểm tra cấu hình gửi thư.',
@@ -290,13 +315,18 @@ const D={vi:{
  rT:'By level, 4 weeks',rSr:'Strike rate',rCmp:'Vs overall',rH1:n=>`Orders by route · ${n}`,rH1p:'Each cell is one route (rep × weekday) over 4 weeks: outlets with an order ÷ in-route outlets.',rH1g:'4 weeks combined, by weekday. Pick a supervisor in the level table to see each route.',rH2:n=>`Week by week · ${n}`,wkOf:d=>`Week ${d}`,hmW:'Below overall',hmM:'Around overall',hmG:'Above overall',
  rWeak:'6 weakest routes',rStrong:'6 strongest routes',rMin:n=>`Only routes with at least ${n} outlets over 4 weeks are ranked.`,rGrey:'Grey bars are not counted as weak / strong: the gap is small or could be chance given few outlets.',rNone:'Not enough data to rank.',
  sk1:'Monthly target achieved',sk2:'Time elapsed',sk3:'GAP vs pace',sk4:'Vs last month',sk5:'Vs last year',skD:(a,b,d)=>`${a} / ${b} selling days, through ${d}`,skMiss:'Short',skOver:'Ahead',skNoT:'No target entered',skNoC:'Comparison period has missing data',skNo0:'No selling day elapsed yet',skRng:(a,b)=>`${a} to ${b}`,
+ gT1:'Overview',gT2:'Growth table',gT3:'Brands & SKUs',gT4:'Target progress',gRail:'Sub-tabs',gSc:'Scope',gLv:'Expand to',gAll:'All',gDn:'Declining reps only',gSo1:'Sort by name',gSo2:'Largest drop first',gQ:'Find rep by name, code',gH1:'Region › ASM › SS › SR › Brand › SKU',gH1b:'Region › ASM › SS › SR',
+ gH2:'To date',gH3:'% of<br>target',gHs:(a,b)=>`Vs ${a}–${b}`,gHm:'Growth vs<br>last month',gHy:'Growth vs<br>last year',gHb:'Brands pulling down, up<br>(click to expand to SKUs)',gNv:n=>`${n} reps`,gNew:'New',gNo:'not enough data',gNoDn:'No declining brand',gNoUp:'No growing brand',gNoSp:'No SKU data yet',gBr:'Brand',gDs:'of sales',gOff:'no sales now',gRest:'Brand unknown',gOld:n=>`${n} reps with sales last year only`,gNone:'No matching rep',gX:n=>`Expand ${n}`,gXb:'Expand brands and SKUs right below this row',noAsm:'No ASM assigned',
+ gN12:'The server has no ASM and SKU growth data yet. Run 13_tang_truong.sql on Supabase once.',gNsp:(a,b)=>`SKU data covers only ${a} of ${b} selling days this month, so brands are not shown yet. It is saved every evening.`,gNsp2:(a,b)=>`SKU data covers ${a} of ${b} days with orders, so brands may add up to less than to-date sales.`,gNy:'Before 03/2026 teams used the DMS only partly, so growth vs last year is overstated. Rely mainly on the last-month column.',gNv2:v=>`Not enough data last year, not compared: ${v}.`,gNm2:v=>`Not enough data last month, not compared: ${v}.`,gNasm:n=>`${n} supervisors have no ASM assigned.`,
+ gB1:'Which units pull up or down',gB2:'Which brands pull up or down',gBp:(a,b)=>`Difference vs ${a}–${b}, VND million. Click to drill down.`,gW:'Where it rises and falls',gW1:'5 reps with the largest drop',gW2:'5 reps with the largest gain',gSh:'Share',gD:'Difference',gG:'Growth',gM:'Vs last month',gY:'Vs last year',gBs:'Brand › SKU',gEmpty:'None',gPart:'regions with enough data only',
+ xP:['Region','ASM','Supervisor','Rep','Rep code','Brand','SKU code','SKU name','To date','Same period last month','Same period last year'],lv4:['Nationwide','Region','ASM','Supervisor','Rep'],
  sT:'Sales by level',s1:'Today',s1d:d=>`On ${d}`,s2:'To date',s3:'Target',s4:'Achieved',s5:'GAP (pts)',s6:'Vs last month',s7:'Vs last year',s8:'Needed per day',sC:(n,m)=>`Cumulative sales, month ${m} · ${n}`,sCp:n=>`VND billion before VAT, by selling day (${n} days, excluding Sundays and holidays)`,sAct:'Actual',sPace:'Target pace',sGoal:v=>`Target ${v} B`,sEnd:'To hit target',
  sNeed:(d,v,p,a)=>`The remaining ${d} selling days need <b>${v} M per day</b>. The last ${p} days averaged ${a} M per day.`,sDone:'Monthly target reached.',sAvg:(p,a)=>`${p} selling days elapsed, averaging ${a} M per day.`,sNoT:m=>`No target for month ${m} yet. Once Master enters it in the <b>Admin</b> tab, Target, Achieved and GAP will show.`,sPart:(n,v)=>`${n} reps have sales but no target (${v} B). They stay in To date, but are left out of % achieved, GAP, needed per day and the chart.`,npp:'Distributor web orders',sNpp:v=>`To date includes ${v} B of orders the distributors entered on the web, with no sales rep. They are left out of % achieved, GAP and needed per day. Updated every evening.`,sMiss:(a,b)=>`Orders exist for only ${a} days while ${b} selling days have elapsed. To-date sales, % achieved and GAP are understated, or a holiday has not been entered.`,sTip:(d,v)=>`${d}: ${v} B`,
  ak1:'Not started',ak2:'Behind',ak3:'Slightly behind',ak4:'End-of-day forecast',ak5:'Visits under 3 min',akN:'reps',akF:'in-route outlets, at the current pace',akV:p=>`${p} of visits`,
  aT:'Teams needing support',a1:'Visited / plan',a2:'Expected',a3:'Forecast',a4:'Last visit',a5:'Status',aNone:t=>`No reps behind at ${t}.`,aEarly:'Reps not started are not counted before 08:45.',aM:'Message to supervisor',aMp:'Click a team to see its message. Nothing is sent automatically: copy it and paste into Zalo.',copy:'Copy message',copied:'Copied',copyFail:'Could not copy. Select the text and copy it manually.',
  aG:['Not started','Reps behind','Forecast','Summary'],
  mH:(s,d,h,e)=>`${e?'DAY SUMMARY':'TEAM STATUS'} · ${s}\n${d}, at ${h}`,mV:(v,p,e)=>`Visited ${v} / ${p} in-route outlets${e!=null?`, expected by now ${e}`:''}.`,mO:o=>`With orders: ${o} in-route outlets.`,mF:(f,p)=>`End-of-day forecast: ${f} / ${p}.`,mN:n=>`${n} reps need support:`,mL:h=>h?`last visit ${h}`:'no visits yet',mOk:'The whole team is on track.',
- xR:['Region','Supervisor','Rep','Rep code','Weekday','Week (from)','Plan','Visited','With order','Orders ÷ visited','Orders ÷ plan'],xS:['Level','Region','Supervisor','Rep','Rep code','Sales on the day','To date','Target','% achieved','GAP (pts)','Same period last month','Same period last year','Needed per day','To date, reps with a target'],xA:['Region','Supervisor','Rep','Rep code','Visited','Plan','Expected','Forecast','Last visit','Status'],
+ xR:['Region','Supervisor','Rep','Rep code','Weekday','Week (from)','Plan','Visited','With order','Orders ÷ visited','Orders ÷ plan'],xS:['Level','Region','ASM','Supervisor','Rep','Rep code','Sales on the day','To date','Target','% achieved','GAP (pts)','Same period last month','Same period last year','Needed per day','To date, reps with a target'],xA:['Region','Supervisor','Rep','Rep code','Visited','Plan','Expected','Forecast','Last visit','Status'],
  h0a:'Region',h0b:'Supervisor',h0c:'Rep',
  goLive:'View live data',logout:'Sign out',reload:'Reload now',retry:'Retry',dayTip:'Pick a date',
  lgQ:'Forgot password?',mkH1:'Reset your password',mkD1:'Enter your sign-in email. You will receive a link to set a new password.',mkS1:'Send reset email',mkH2:'Set a new password',mkD2:'You will be signed in afterwards. Other devices will have to sign in again.',mkS2:'Save new password',mkP1:'New password (at least 8 characters)',mkP2:'Repeat new password',mkB:'Back to sign in',mkW:'Working…',
@@ -776,7 +806,7 @@ const endDay=()=>DAY===today()?dAdd(DAY,-1):DAY;   // lũy kế tính đến h�
 const nf1=(n,k=1)=>n.toLocaleString(LOC(),{minimumFractionDigits:k,maximumFractionDigits:k});
 const sgn=(n,k=1)=>(n<0?'−':'+')+nf1(Math.abs(n),k);
 const MIN_N=20;                                     // tuyến ít điểm hơn mức này trong 4 tuần thì không xếp hạng
-const VS={route:{sel:'all',open:null,base:'v'},sales:{sel:'all',open:null},alert:{sel:null},admin:{}};
+const VS={route:{sel:'all',open:null,base:'v'},sales:{sel:'all',open:null,tab:['tq','tt','sp','td'].includes(store.get('rtmt_ds'))?store.get('rtmt_ds'):'tt',lv:-1,f:'all',so:'ten',q:'',nh:''},alert:{sel:null},admin:{}};
 // kỳ đã qua hầu như không đổi: giữ lại 1 giờ, khỏi tải lại sau mỗi đợt đồng bộ (gói Free giới hạn 5 GB / tháng)
 const rpc=async(f,a,b)=>{const m=AGG.kho=AGG.kho||{},k=f+a+b,c=m[k];if(c&&Date.now()-c.luc<36e5)return c.so;
  try{const so=await(await rest(`rpc/${f}?p_tu=${a}&p_den=${b}`)).json();if(b<today())m[k]={luc:Date.now(),so};return so}catch(e){throw e.code==='eSrv'&&/^404/.test(e.m)?err('e07'):e}};
@@ -795,9 +825,12 @@ async function loadView(){const v=VIEW;if(v==='admin'&&!ADM)return loadAdmin();i
  try{const x={key,ngay,end:endDay()};
   if(v==='route'){const mon=dAdd(x.end,-((dowOf(x.end)+6)%7));x.wk=[21,14,7,0].map(k=>dAdd(mon,-k));x.rt=routeTree(await rpc('tong_vieng_tham',x.wk[0],x.end),x)}
   else{const a=m1(ngay),e=monEnd(ngay);x.a=a;[x.pm,x.py]=[back1(x.end<a?a:x.end,1),back1(x.end<a?a:x.end,12)];
-   const [cur,pm,py,le,mt]=await Promise.all([rpc('tong_doanh_so',a,ngay),rpc('tong_doanh_so',...x.pm),rpc('tong_doanh_so',...x.py),
-    all(`ngay_le?select=ngay&ngay=gte.${x.py[0]}&ngay=lte.${e}&order=ngay`),all(`muc_tieu?select=ma_nv,doanh_so&thang=eq.${a}&order=ma_nv`).catch(z=>{throw z.code==='eSrv'&&/^404/.test(z.m)?err('e07'):z})]);
-   x.le=new Set(le.map(r=>r.ngay));x.rt=salesTree(cur,pm,py,mt,x)}
+   // thiếu file 13, hoặc phần SKU lỗi: vẫn hiện doanh số, chỉ bỏ phần đó
+   const phu=z=>{if(z.code==='eExp')throw z;return null},sp=(...p)=>rpc('tong_sp_ky',...p).catch(phu);
+   const [cur,pm,py,le,mt,asm,s0,s1,s2]=await Promise.all([rpc('tong_doanh_so',a,ngay),rpc('tong_doanh_so',...x.pm),rpc('tong_doanh_so',...x.py),
+    all(`ngay_le?select=ngay&ngay=gte.${x.py[0]}&ngay=lte.${e}&order=ngay`),all(`muc_tieu?select=ma_nv,doanh_so&thang=eq.${a}&order=ma_nv`).catch(z=>{throw z.code==='eSrv'&&/^404/.test(z.m)?err('e07'):z}),
+    all('ss_asm?select=ma_ss,ma_asm,ten_asm&order=ma_ss').catch(phu),sp(a,x.end<a?a:x.end),sp(...x.pm),sp(...x.py)]);
+   x.asm=asm;x.sp=s0&&s1&&s2?[s0,s1,s2]:null;x.le=new Set(le.map(r=>r.ngay));x.rt=salesTree(cur,pm,py,mt,x)}
   if(my!==vseq||!LIVE)return;AGG[v]=x;if(VIEW===v)renderView()}
  catch(e){if(my!==vseq)return;if(e.code==='eExp')return askLogin('eExp');AGG[v]=AGG[v]||{ngay,err:e};AGG[v].key=null;if(VIEW===v){renderView();if(!AGG[v].err)banner(t('oldData',errTxt(e),dmy(ngay)),true)}}}
 
@@ -848,30 +881,88 @@ function vRoute(x){const rt=x.rt,[st,n]=vState('route',rt),ds=dows(rt),all=sumC(
 
 // ----- Doanh số và tiến độ -----
 // ct, bt: phần lũy kế của người CÓ mục tiêu. % đạt, GAP, cần bán, biểu đồ chỉ dùng phần này (người dùng chốt 2026-12-25)
+// pm, py: toàn bộ kỳ cũ. cm / pm2, cy / py2: chỉ các vùng có đủ số kỳ cũ, để hai vế so sánh cùng phạm vi; nm, ny = số người so được
 // np: phần lũy kế của đơn nhà phân phối tự tạo trên web (mã NPP-…, không có nhân viên): cộng vào vùng, không vào % đạt (người dùng chốt 2026-12-25)
 const laNpp=nv=>nv.startsWith('NPP-');
-const sale0=()=>({d:0,c:0,ct:0,np:0,tg:0,pm:0,py:0,noT:0,by:{},bt:{}});
+const SO=['d','c','ct','np','tg','pm','py','noT','cm','pm2','cy','py2','nm','ny','nv'],sale0=()=>({...Object.fromEntries(SO.map(k=>[k,0])),by:{},bt:{}});
 function sellDays(a,b,le){const r=[];for(let d=a;d<=b;d=dAdd(d,1))if(dowOf(d)&&!le.has(d))r.push(d);return r}
 function salesTree(cur,pm,py,mt,x){const rec={},get=(nv,vung,ss)=>{const r=rec[nv]=rec[nv]||{v:sale0()};if(vung||!r.vung)Object.assign(r,laNpp(nv)?{vung:vung||'?',ss:'NPP'}:nvInfo(nv,vung,ss));return r.v};
  // kỳ cũ trước, kỳ này sau: vùng / giám sát lấy theo dữ liệu gần nhất
  for(const[,nv,v,ss,ds]of py.dong)get(nv,v,ss).py+=ds;for(const[,nv,v,ss,ds]of pm.dong)get(nv,v,ss).pm+=ds;
  for(const[d,nv,v,ss,ds]of cur.dong){const r=get(nv,v,ss);if(d===x.ngay)r.d+=ds;if(d<=x.end){r.c+=ds;r.by[d]=(r.by[d]||0)+ds}}
  for(const r of mt)get(r.ma_nv).tg+=+r.doanh_so;
- for(const nv in rec){const v=rec[nv].v;if(laNpp(nv))v.np=v.c;v.noT=!v.tg&&v.c>0&&!laNpp(nv)?1:0;if(v.tg){v.ct=v.c;v.bt=v.by}rec[nv].hide=!v.d&&!v.c&&!v.tg}
- // kỳ so sánh phải có đơn ở ít nhất 80% số ngày bán hàng, nếu không thì không so
- const du=(p,r)=>{const n=sellDays(p[0],p[1],x.le).length;return x.past>0&&n>0&&r.so_ngay>=.8*n};
- x.days=sellDays(x.a,monEnd(x.a),x.le);x.past=x.days.filter(d=>d<=x.end).length;x.okM=du(x.pm,pm);x.okY=du(x.py,py);x.co=cur.so_ngay;
- return mkTree(rec,sale0,(a,b)=>{for(const k of['d','c','ct','np','tg','pm','py','noT'])a[k]+=b[k];for(const m of['by','bt'])for(const d in b[m])a[m][d]=(a[m][d]||0)+b[m][d]})}
-function vSales(x){const rt=x.rt;rt.k.forEach(v=>v.k.forEach(q=>{if(q.id.endsWith('|NPP'))q.name=t('npp')}));const [st,n]=vState('sales',rt),N=x.days.length,left=N-x.past,tm=N?100*x.past/N:0;
- const ty=(v,k=2)=>nf1(v/1e9,k),tr=(v,k=0)=>nf1(v/1e6,k),pc=s=>100*s.ct/s.tg,gr=(a,b,ok)=>!ok||!b?'–':sgn(100*(a/b-1))+'%',s=n.s,mon=x.a.slice(5,7)+'/'+x.a.slice(0,4),has=s.tg>0,g=has?pc(s)-tm:0;
- const cmp=(ok,p,b)=>[gr(s.c,b,ok),ok?t('skRng',dm(p[0]),dmy(p[1])):t(x.past?'skNoC':'skNo0')];
- kpis([[t('sk1')+' · '+n.name,has?nf1(pc(s))+'%':ty(s.c)+` <small>${t('bil')}</small>`,has?`${ty(s.ct)} / ${ty(s.tg)} ${t('bil')}`:t('skNoT')],[t('sk2'),nf1(tm)+'%',t('skD',x.past,N,dm(x.end))],
-  [t('sk3'),has?`<span style="color:var(${g<0?'--warn':'--ok'})">${sgn(g)}</span> <small>${t('pts')}</small>`:'–',has?`${t(g<0?'skMiss':'skOver')} ${ty(Math.abs(g)/100*s.tg)} ${t('bil')}`:t('skNoT')],[t('sk4'),...cmp(x.okM,x.pm,s.pm)],[t('sk5'),...cmp(x.okY,x.py,s.py)]]);
- const gap=s=>{if(!s.tg)return'–';const g=pc(s)-tm,w=Math.min(38,Math.abs(g)*2.5);return`<span class="gp"><span>${g<0?`<i style="width:${w}px"></i>`:''}</span><span>${g>=0?`<i style="width:${w}px"></i>`:''}</span><span>${sgn(g)}</span></span>`};
- const need=s=>!s.tg||!left?'–':tr(Math.max(0,s.tg-s.ct)/left,1);
- const u=k=>` <br><small>(${t(k)})</small>`;
- const tb=`<table>${treeHead(`<th class="gs">${x.ngay===today()?t('s1'):t('s1d',dm(x.ngay))}${u('mil')}</th><th>${t('s2')}${u('bil')}</th><th>${t('s3')}${u('bil')}</th><th>${t('s4')}</th><th class="gs" style="text-align:center">${t('s5')}</th><th class="gs">${t('s6')}</th><th>${t('s7')}</th><th class="gs">${t('s8')}${u('mil')}</th>`)}<tbody>${treeRows(rt,st,q=>{const s=q.s;return`<td class="gs">${tr(s.d,1)}</td><td>${ty(s.c)}</td><td>${s.tg?ty(s.tg):'–'}</td><td>${s.tg?nf1(pc(s))+'%':'–'}</td><td class="gs" style="text-align:center">${gap(s)}</td><td class="gs">${gr(s.c,s.pm,x.okM)}</td><td>${gr(s.c,s.py,x.okY)}</td><td class="gs">${need(s)}</td>`})}</tbody></table>`;
- // lũy kế theo ngày bán hàng; đơn Chủ Nhật / lễ dồn vào ngày bán hàng kế tiếp (hoặc điểm cuối)
+ // kỳ so sánh phải có đơn ở ít nhất 80% số ngày bán hàng, nếu không thì không so. Xét cả từng vùng: có vùng lên DMS muộn hơn
+ const soNgay=p=>sellDays(p[0],p[1],x.le).length,du=(p,so)=>{const n=soNgay(p);return x.past>0&&n>0&&so>=.8*n};
+ x.days=sellDays(x.a,monEnd(x.a),x.le);x.past=x.days.filter(d=>d<=x.end).length;x.okM=du(x.pm,pm.so_ngay);x.okY=du(x.py,py.so_ngay);x.co=cur.so_ngay;
+ const theoVung=(p,r,ok)=>{const m={};for(const[d,,v]of r.dong)(m[v]=m[v]||new Set).add(d);
+  return v=>ok&&(VAI==='ss'||VAI==='nv'||!!m[v]&&du(p,m[v].size))};   // SS, NV chỉ thấy vài người: không đủ để xét cả vùng
+ const vm=theoVung(x.pm,pm,x.okM),vy=theoVung(x.py,py,x.okY);
+ for(const nv in rec){const r=rec[nv],v=r.v,npp=laNpp(nv);if(npp)v.np=v.c;v.noT=!v.tg&&v.c>0&&!npp?1:0;if(v.tg){v.ct=v.c;v.bt=v.by}
+  if(vm(r.vung)){v.nm=1;v.cm=v.c;v.pm2=v.pm}if(vy(r.vung)){v.ny=1;v.cy=v.c;v.py2=v.py}
+  r.hide=!v.d&&!v.c&&!v.tg&&!v.pm2;v.nv=npp||r.hide||!v.d&&!v.c&&!v.tg?0:1}
+ // SKU: [kỳ này, kỳ này và tháng trước ở vùng so được, kỳ này và năm trước ở vùng so được]
+ const[s0,s1,s2]=x.sp||[],sk={},ten=x.ten={};x.spN=s0?s0.so_ngay:0;x.kc=!!s0&&x.past>0&&s0.so_ngay>=.8*x.past;x.km=x.kc&&x.okM&&du(x.pm,s1.so_ngay);x.ky=x.kc&&x.okY&&du(x.py,s2.so_ngay);
+ if(x.kc)[s0,s1,s2].forEach((q,i)=>{q.sp.forEach(([m,n,b])=>ten[m]=ten[m]||[n||m,b||t('gRest')]);
+  q.dong.forEach(([nv,l])=>{const r=rec[nv];if(!r)return;const o=sk[nv]=sk[nv]||{};l.forEach(([m,ds])=>{const a=o[m]=o[m]||[0,0,0,0,0];if(!i){a[0]=ds;if(r.v.nm)a[1]=ds;if(r.v.ny)a[3]=ds}else if(i===1){if(r.v.nm)a[2]=ds}else if(r.v.ny)a[4]=ds})})});
+ // cây Vùng > ASM > SS > NV. ASM theo bảng ss_asm, không theo vùng: một vùng có nhiều ASM, một ASM có thể ở 2 vùng
+ const am={},at={};(x.asm||[]).forEach(r=>{am[r.ma_ss]=r.ma_asm;at[r.ma_asm]=r.ten_asm});
+ const rt={id:'all',name:t('all'),lv:0,k:[]},idx={all:rt},add=(id,name,lv,par)=>idx[id]||(idx[id]={id,name,lv,k:[],par},par.k.push(idx[id]),idx[id]);
+ for(const nv in rec){const r=rec[nv],npp=laNpp(nv),m=npp?'NPP':am[r.ss]||(at[r.ss]?r.ss:'?'),a=add('v:'+r.vung,r.vung,1,rt),b=add('a:'+r.vung+'|'+m,at[m]||'',2,a),c=npp?b:add('s:'+r.vung+'|'+r.ss,cat.ns[r.ss]||('SS '+(r.ss||'?')),3,b),n=add('n:'+nv,cat.ns[nv]||nv,4,c);
+  if(m==='?')b.no=1;if(npp){b.no=2;b.npp=n.npp=1;b.name=t('npp')}n.nv=nv;n.s=r.v;n.sk=sk[nv]||{};n.hide=r.hide}
+ const w=n=>{n.dp=n.par?n.par.dp+1:0;if(n.nv)return;n.s=sale0();n.sk={};n.k.forEach(c=>{w(c);SO.forEach(k=>n.s[k]+=c.s[k]);for(const m of['by','bt'])for(const d in c.s[m])n.s[m][d]=(n.s[m][d]||0)+c.s[m][d];
+   for(const m in c.sk){const a=n.sk[m]=n.sk[m]||[0,0,0,0,0];c.sk[m].forEach((v,i)=>a[i]+=v)}});
+  n.k.sort((p,q)=>(p.no||0)-(q.no||0)||p.name.localeCompare(q.name,'vi'));n.hide=n.k.length>0&&n.k.every(c=>c.hide)};w(rt);rt.idx=idx;x.ds=py;x.vm=vm;x.vy=vy;return rt}
+// Nhãn hàng của 1 nút: [{n, v:[5 số như trên], sku:[{ma, n, v}]}], giảm nhiều nhất (so tháng trước) đứng đầu
+function nhanOf(n){if(n.nh)return n.nh;const ten=AGG.sales.ten,m={};for(const ma in n.sk){const v=n.sk[ma],[tn,b]=ten[ma]||[ma,t('gRest')],o=m[b]=m[b]||{n:b,v:[0,0,0,0,0],sku:[]};o.sku.push({ma,n:tn,v});v.forEach((z,i)=>o.v[i]+=z)}
+ const sx=(p,q)=>(p.v[1]-p.v[2])-(q.v[1]-q.v[2])||q.v[0]-p.v[0],l=Object.values(m).sort(sx);l.forEach(b=>b.sku.sort(sx));return n.nh=l}
+const vungOf=n=>{while(n.lv>1)n=n.par;return n.name};
+const nodeN=n=>n.lv===0?t('all'):n.npp&&!n.nv?t('npp'):n.no?t('noAsm'):n.name,trD=(v,k=1)=>Math.abs(v/1e6)<.5*10**-k?nf1(0,k):sgn(v/1e6,k),cUD=v=>v<0?'dw':'up';
+// c, b: kỳ này, kỳ so; ok: so được không
+const so2=(c,b,ok)=>({ok,c,b,d:c-b,p:ok&&b>0?100*(c/b-1):null});
+const tdD=q=>q.ok?`<span class="${cUD(q.d)}">${trD(q.d)}</span>`:'–';
+const tdP=q=>!q.ok?`<span class="mute s12">${t('gNo')}</span>`:q.p==null?(q.c>0?`<span class="nw">${t('gNew')}</span>`:'–'):`<span class="${cUD(q.p)}">${q.p<0?'▼':'▲'} ${sgn(q.p)}%</span>`;
+const tdG=q=>{if(q.p==null)return tdP(q);const w=Math.max(1,Math.min(31,Math.abs(q.p)*.8));return`<span class="dg"><span>${q.p<0?`<i style="width:${w}px"></i>`:''}</span><span>${q.p>=0?`<i style="width:${w}px"></i>`:''}</span><span>${tdP(q)}</span></span>`};
+const barL=a=>{const M=Math.max(1,...a.map(z=>z.q.ok?Math.abs(z.q.d):0));return a.length?a.map(z=>{const q=z.q,w=100*Math.abs(q.d)/M;return`<div class="bl"${z.a||''} title="${esc(z.n)}"><span>${esc(z.n)}</span><span class="z"><span>${q.ok&&q.d<0?`<i style="width:${w}%"></i>`:''}</span><span>${q.ok&&q.d>0?`<i style="width:${w}%"></i>`:''}</span></span><b>${tdD(q)}</b><em class="s12">${q.p==null?tdP(q):`<span class="${cUD(q.p)}">${sgn(q.p)}%</span>`}</em></div>`}).join(''):`<p class="mute">${t('gEmpty')}</p>`};
+const RAIL=[['tq','gT1','M4 19V9M10 19V5M16 19v-7M21 19H3'],['tt','gT2','M4 6h16M4 12h16M4 18h16M9 6v12'],['sp','gT3','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['td','gT4','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']];
+function vSales(x){const rt=x.rt,st=VS.sales;if(!st.open)st.open=new Set(rt.k.length===1?[rt.k[0].id]:[]);if(!rt.idx[st.sel]||rt.idx[st.sel].nv)st.sel='all';const n=rt.idx[st.sel],tab=st.tab,kM=n=>n.s.nm>0,kY=n=>n.s.ny>0;
+ $('k').innerHTML='';
+ const N=x.days.length,left=N-x.past,tm=N?100*x.past/N:0,ty=(v,k=2)=>nf1(v/1e9,k),tr=(v,k=0)=>nf1(v/1e6,k),pc=s=>100*s.ct/s.tg,s=n.s,has=s.tg>0;
+ const mil=`<br><small>(${t('mil')})</small>`,qM=n=>so2(n.s.cm,n.s.pm2,kM(n)),qY=n=>so2(n.s.cy,n.s.py2,kY(n));
+ const bM=(n,v)=>so2(v[1],v[2],x.km&&kM(n)),bY=(n,v)=>so2(v[3],v[4],x.ky&&kY(n));
+ const ngan=(p)=>[dm(p[0]),dm(p[1])],kids=n=>{while(n.k.length===1&&n.k[0].k.length)n=n.k[0];return n.k.filter(c=>!c.hide)},leaf=n=>n.nv?[n]:n.k.flatMap(leaf);
+ const nut=(id,op,ten)=>`<button class="xb" data-x="${esc(id)}" aria-expanded="${op}" aria-label="${esc(t('gX',ten))}">${op?'−':'+'}</button>`;
+ const nhan=(q,op)=>`<td><div class="gn" style="--n:${q.dp-n.dp}">${nut(q.nv?q.id+'#':q.id,op,nodeN(q))}${q.lv>1&&!(q.npp&&!q.nv)?`<span class="rk">${q.npp?'NPP':['','','ASM','SS','SR'][q.lv]}</span>`:''}<span>${esc(nodeN(q))} <small>${q.npp?'':q.nv?esc(q.nv)+(q.s.nv?'':' · '+t('gOff')):t('gNv',nf(q.s.nv))}</small></span></div></td>`;
+ const sw=(k,a,cur)=>`<div class="sw" role="group">${a.map(([v,l])=>`<button data-${k}="${v}" class="${String(cur)===String(v)?'on':''}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
+ const cap=`<span class="mute s12">${t('gLv')}</span>`+sw('lv',[[0,t('h0a')],[1,'ASM'],[2,'SS'],[3,'SR']],st.lv);
+ let bar='',body='',cls='';
+ if(tab==='tt'){
+  const q=st.q.trim().toLowerCase(),loc=q||st.f==='dn',hit=n=>n.nv?!n.hide&&(!q||(n.name+' '+n.nv).toLowerCase().includes(q))&&(st.f!=='dn'||!n.npp&&kM(n)&&n.s.cm<n.s.pm2):n.k.some(hit);
+  const xep=k=>st.so==='dn'?[...k].sort((a,b)=>(kM(b)-kM(a))||(a.s.cm-a.s.pm2)-(b.s.cm-b.s.pm2)):k;
+  const dong=(p,v,lv,nh)=>`<td>${tr(v[0],1)}</td><td class="mute">${p.s.c>0?nf1(100*v[0]/p.s.c,0)+'% '+t('gDs'):'–'}</td><td class="gs">${tdD(bM(p,v))}</td><td>${tdG(bM(p,v))}</td><td class="gs">${tdD(bY(p,v))}</td><td>${tdP(bY(p,v))}</td><td></td></tr>`;
+  let h='';const nhanR=p=>{const l=nhanOf(p),lv=p.dp-n.dp+1;l.forEach(b=>{const k=p.id+'~'+b.n,op=st.open.has(k);h+=`<tr class="c1" data-x="${esc(k)}"><td><div class="gn" style="--n:${lv}">${nut(k,op,b.n)}<span class="rk t">${t('gBr')}</span><span>${esc(b.n)}</span></div></td>${dong(p,b.v)}`;
+    if(op)b.sku.forEach(z=>h+=`<tr class="c2"><td title="${esc(z.ma)}"><div class="gn" style="--n:${lv+1}"><span class="rk u">SKU</span><span>${esc(z.n)}</span></div></td>${dong(p,z.v)}`)});
+   const du=p.s.c-l.reduce((a,b)=>a+b.v[0],0);if(Math.abs(du)>=1e6&&Math.abs(du)>.005*p.s.c)h+=`<tr class="old"><td><div class="gn" style="--n:${lv}">${t('gRest')}</div></td><td>${tr(du,1)}</td><td colspan="6"></td></tr>`};
+  const w=p=>{if(p.hide||loc&&!hit(p))return;const op=p.nv?st.open.has(p.id+'#'):p===n||st.open.has(p.id)||!!q,co=st.open.has(p.id+'#'),l=x.kc?nhanOf(p):[],lo=l[0],hi=l[l.length-1],m=b=>bM(p,b.v),a=lo&&m(lo),b=hi&&m(hi);
+   h+=`<tr class="g${p.lv}" data-x="${esc(p.nv?p.id+'#':p.id)}">${nhan(p,op)}<td>${tr(p.s.c,1)}</td><td>${p.s.tg?`<span class="${cUD(pc(p.s)-tm)}">${nf1(pc(p.s),0)}%</span>`:'–'}</td><td class="gs">${tdD(qM(p))}</td><td>${tdG(qM(p))}</td><td class="gs">${tdD(qY(p))}</td><td>${tdP(qY(p))}</td><td class="al">${!x.kc?`<span class="mute s12">${t('gNoSp')}</span>`:!l.length?'–':`<button class="ng${co?' on':''}" data-x="${esc(p.id)}#" aria-expanded="${co}" title="${t('gXb')}">${a.ok?`<span>${a.d<0?`<span class="dw">▼</span> ${esc(lo.n)} ${tdD(a)}`:t('gNoDn')}</span><span>${b.d>0?`<span class="up">▲</span> ${esc(hi.n)} ${tdD(b)}`:t('gNoUp')}</span>`:t('gXb')}</button>`}</td></tr>`;
+   if(co&&x.kc)nhanR(p);if(op&&!p.nv){xep(p.k).forEach(w);if(p.lv===3&&!loc){const c=p.k.filter(z=>z.hide&&z.s.py2>0);if(c.length)h+=`<tr class="old"><td colspan="5"><div class="gn" style="--n:${p.dp-n.dp+1}">${t('gOld',nf(c.length))}</div></td><td class="gs">${trD(-c.reduce((a,z)=>a+z.s.py2,0))}</td><td colspan="2"></td></tr>`}}};
+  if(!loc||hit(n))w(n);
+  bar=cap+sw('f',[['all',t('gAll')],['dn',t('gDn')]],st.f)+sw('so',[['ten',t('gSo1')],['dn',t('gSo2')]],st.so)+`<input type="search" id="sQ" value="${esc(st.q)}" placeholder="${esc(t('gQ'))}" aria-label="${esc(t('gQ'))}">`;
+  body=`<section class="pn"><table class="gop"><thead><tr><th>${t('gH1')}</th><th>${t('gH2')}${mil}</th><th>${t('gH3')}</th><th class="gs">${t('gHs',...ngan(x.pm))}${mil}</th><th>${t('gHm')}</th><th class="gs">${t('gHs',dm(x.py[0]),dmy(x.py[1]))}${mil}</th><th>${t('gHy')}</th><th class="al">${t('gHb')}</th></tr></thead><tbody>${h||`<tr><td colspan="8">${t('gNone')}</td></tr>`}</tbody></table></section>`}
+ else if(tab==='td'){
+  const gap=s=>{if(!s.tg)return'–';const g=pc(s)-tm,w=Math.min(38,Math.abs(g)*2.5);return`<span class="gp"><span>${g<0?`<i style="width:${w}px"></i>`:''}</span><span>${g>=0?`<i style="width:${w}px"></i>`:''}</span><span>${sgn(g)}</span></span>`};
+  let h='';const w=p=>{const s=p.s;if(p.hide||p.nv&&!s.nv&&!p.npp)return;const op=!p.nv&&(p===n||st.open.has(p.id));h+=`<tr class="g${p.lv}"${p.nv?'':` data-x="${esc(p.id)}"`}>${p.nv?nhan(p,false).replace(/<button.*?<\/button>/,'<span class="xb" style="visibility:hidden"></span>'):nhan(p,op)}<td>${tr(s.d,1)}</td><td>${tr(s.c,1)}</td><td>${s.tg?tr(s.tg,1):'–'}</td><td>${s.tg?nf1(pc(s))+'%':'–'}</td><td class="gs" style="text-align:center">${gap(s)}</td><td class="gs">${!s.tg||!left?'–':tr(Math.max(0,s.tg-s.ct)/left,1)}</td></tr>`;if(op)p.k.forEach(w)};w(n);
+  bar=cap;body=`<section class="pn"><table class="gop"><thead><tr><th>${t('gH1b')}</th><th>${x.ngay===today()?t('s1'):t('s1d',dm(x.ngay))}${mil}</th><th>${t('s2')}${mil}</th><th>${t('s3')}${mil}</th><th>${t('s4')}</th><th class="gs" style="text-align:center">${t('s5')}</th><th class="gs">${t('s8')}${mil}</th></tr></thead><tbody>${h}</tbody></table></section>`}
+ else if(tab==='sp'){const l=x.kc?nhanOf(n):[];let[bn,ma]=st.nh.split('~');if(!l.some(b=>b.n===bn)){bn=l[0]?l[0].n:'';ma=''}
+  const lay=p=>ma?(p.sk[ma]||[0,0,0,0,0]):(nhanOf(p).find(b=>b.n===bn)||{v:[0,0,0,0,0]}).v,dong=v=>`<td>${tr(v[0],1)}</td><td>${s.c>0?nf1(100*v[0]/s.c)+'%':'–'}</td><td class="gs">${tdD(bM(n,v))}</td><td>${tdG(bM(n,v))}</td><td class="gs">${tdD(bY(n,v))}</td><td>${tdP(bY(n,v))}</td></tr>`;
+  const h=l.map(b=>{const k='#~'+b.n,op=st.open.has(k);return`<tr class="g1${b.n===bn&&!ma?' sel':''}" data-nh="${esc(b.n)}"><td><div class="gn" style="--n:0">${nut(k,op,b.n)}<span>${esc(b.n)}</span></div></td>${dong(b.v)}`+(op?b.sku.map(z=>`<tr class="c2${ma===z.ma?' sel':''}" data-nh="${esc(b.n+'~'+z.ma)}"><td title="${esc(z.ma)}"><div class="gn" style="--n:1.6">${esc(z.n)}</div></td>${dong(z.v)}`).join(''):'')}).join('');
+  const nho=(a,f)=>a.map(p=>({n:nodeN(p)+(p.nv?' · '+vungOf(p):''),q:bM(p,lay(p)),a:p.nv?'':` data-go="${esc(p.id)}"`})).filter(f).sort((a,b)=>a.q.d-b.q.d),nv=nho(leaf(n).filter(p=>!p.npp),z=>z.q.ok&&z.q.d);
+  cls=' s2';body=!x.kc?'<section class="pn"></section>':`<section class="pn"><table class="gop"><thead><tr><th>${t('gBs')}</th><th>${t('gH2')}${mil}</th><th>${t('gSh')}</th><th class="gs">${t('gHs',...ngan(x.pm))}${mil}</th><th>${t('gHm')}</th><th class="gs">${t('gHs',dm(x.py[0]),dmy(x.py[1]))}${mil}</th><th>${t('gHy')}</th></tr></thead><tbody>${h}</tbody></table></section>
+  <section class="pn"><div class="bd"><h3>${esc(ma?(x.ten[ma]||[ma])[0]:bn)}</h3><p class="mute s12">${t('gW')} · ${t('gBp',...ngan(x.pm))}</p>${kids(n)[0]&&kids(n)[0].nv?'':barL(nho(kids(n),z=>z.q.ok&&(z.q.c||z.q.b)))}<h3>${t('gW1')}</h3>${barL(nv.filter(z=>z.q.d<0).slice(0,5))}<h3>${t('gW2')}</h3>${barL(nv.filter(z=>z.q.d>0).slice(-5).reverse())}</div></section>`}
+ else{
+  const mon=x.a.slice(5,7)+'/'+x.a.slice(0,4),g=has?pc(s)-tm:0,ss=(q,p,k)=>[q.p==null?'–':sgn(q.p)+'%',q.ok?t('skRng',dm(p[0]),dmy(p[1]))+(leaf(n).some(z=>!z.hide&&!z.s[k])?' · '+t('gPart'):''):t(x.past?'skNoC':'skNo0')];
+  const kp=[[t('sk1')+' · '+nodeN(n),has?nf1(pc(s))+'%':ty(s.c)+` <small>${t('bil')}</small>`,has?`${ty(s.ct)} / ${ty(s.tg)} ${t('bil')}`:t('skNoT')],[t('sk2'),nf1(tm)+'%',t('skD',x.past,N,dm(x.end))],
+   [t('sk3'),has?`<span style="color:var(${g<0?'--warn':'--ok'})">${sgn(g)}</span> <small>${t('pts')}</small>`:'–',has?`${t(g<0?'skMiss':'skOver')} ${ty(Math.abs(g)/100*s.tg)} ${t('bil')}`:t('skNoT')],[t('sk4'),...ss(qM(n),x.pm,'nm')],[t('sk5'),...ss(qY(n),x.py,'ny')]];
+  // lũy kế theo ngày bán hàng; đơn Chủ Nhật / lễ dồn vào ngày bán hàng kế tiếp (hoặc điểm cuối)
  const co=has?s.ct:s.c,by=has?s.bt:s.by,pts=[],pd=x.days.slice(0,x.past);let c=0,k=Object.keys(by).sort();pd.forEach((d,i)=>{while(k.length&&(k[0]<=d||i===pd.length-1))c+=by[k.shift()];pts.push([i+1,c,d])});
  const W=460,H=280,top=Math.max(s.tg,c,1e6)*1.12/1e9,X=i=>44+i/Math.max(1,N)*(W-64),Y=v=>H-26-v/top*(H-48),step=(()=>{const q=top/4,p=10**Math.floor(Math.log10(q));return[1,2,5,10].map(z=>z*p).find(z=>z>=q)})();
  let sv='';for(let v=0;v<=top;v+=step)sv+=`<line x1="44" x2="${W-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="38" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString(LOC(),{maximumFractionDigits:3})}</text>`;
@@ -880,8 +971,28 @@ function vSales(x){const rt=x.rt;rt.k.forEach(v=>v.k.forEach(q=>{if(q.id.endsWit
  if(pts.length){const e=pts[pts.length-1],rt=e[0]>N*.7;sv+=`<polyline points="${[[0,0],...pts].map(p=>X(p[0])+','+Y(p[1]/1e9)).join(' ')}" fill="none" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(e[0])}" cy="${Y(e[1]/1e9)}" r="5" fill="#0F766E" stroke="#fff" stroke-width="2"/><text x="${X(e[0])+(rt?-10:10)}" y="${Y(e[1]/1e9)+18}" text-anchor="${rt?'end':'start'}" style="fill:var(--ink);font-weight:600">${ty(e[1])} ${t('bil')}</text>`;
   const bw=(W-64)/Math.max(1,N);pts.forEach(p=>sv+=`<rect x="${X(p[0])-bw/2}" y="10" width="${bw}" height="${H-36}" fill="transparent"><title>${t('sTip',dmy(p[2]),ty(p[1]))}</title></rect>`)}
  const av=x.past?co/x.past:0;
- return`<section class="pn sc">${tb}</section><section class="pn"><div class="bd">${x.co<x.past?`<p class="note" style="margin:0 0 12px">${t('sMiss',nf(x.co),nf(x.past))}</p>`:''}<h3>${esc(t('sC',n.name,mon))}</h3><p class="mute s12">${t('sCp',N)}</p><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:620px;display:block;margin-top:8px" role="img" aria-label="${esc(t('sC',n.name,mon))}">${sv}</svg><div class="lg"><span><i class="ln" style="background:#0F766E"></i>${t('sAct')}</span>${s.tg?`<span><i class="ln" style="background:#8E8AA8"></i>${t('sPace')}</span>`:''}</div>
- <h3>${t('sEnd')}</h3><p>${!s.tg?t('sAvg',x.past,tr(av)):co>=s.tg?t('sDone'):left?t('sNeed',left,tr((s.tg-co)/left),x.past,tr(av)):t('sAvg',x.past,tr(av))}</p>${!rt.s.tg?`<p class="note">${t('sNoT',mon)}</p>`:s.noT&&s.tg?`<p class="note">${t('sPart',nf(s.noT),ty(s.c-s.ct-s.np))}</p>`:''}${s.np?`<p class="note">${t('sNpp',ty(s.np))}</p>`:''}</div></section>`}
+  cls=' s3';body=`<div class="kpis" id="sk">${kp.map(([l,v,z])=>`<div><div class="l" title="${esc(l)}">${esc(l)}</div><div class="v">${v}</div><div class="s12 mute">${z}</div></div>`).join('')}</div>
+  <section class="pn wide"><div class="bd">${x.co<x.past?`<p class="note" style="margin:0 0 12px">${t('sMiss',nf(x.co),nf(x.past))}</p>`:''}<h3>${esc(t('sC',nodeN(n),mon))}</h3><p class="mute s12">${t('sCp',N)}</p><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:620px;display:block;margin-top:8px" role="img" aria-label="${esc(t('sC',nodeN(n),mon))}">${sv}</svg><div class="lg"><span><i class="ln" style="background:#0F766E"></i>${t('sAct')}</span>${s.tg?`<span><i class="ln" style="background:#8E8AA8"></i>${t('sPace')}</span>`:''}</div>
+ <h3>${t('sEnd')}</h3><p>${!s.tg?t('sAvg',x.past,tr(av)):co>=s.tg?t('sDone'):left?t('sNeed',left,tr((s.tg-co)/left),x.past,tr(av)):t('sAvg',x.past,tr(av))}</p>${!rt.s.tg?`<p class="note">${t('sNoT',mon)}</p>`:s.noT&&s.tg?`<p class="note">${t('sPart',nf(s.noT),ty(s.c-s.ct-s.np))}</p>`:''}${s.np?`<p class="note">${t('sNpp',ty(s.np))}</p>`:''}</div></section>
+  <section class="pn"><div class="bd"><h3>${t('gB1')}</h3><p class="mute s12">${t('gBp',...ngan(x.pm))}</p>${barL(kids(n).map(p=>({n:nodeN(p),q:qM(p),a:` data-go="${esc(p.id)}"`})).sort((a,b)=>(b.q.ok-a.q.ok)||a.q.d-b.q.d))}</div></section>
+  <section class="pn"><div class="bd"><h3>${t('gB2')}</h3><p class="mute s12">${t('gBp',...ngan(x.pm))}</p>${x.kc?barL(nhanOf(n).map(b=>({n:b.n,q:bM(n,b.v),a:` data-nh="${esc(b.n)}"`}))):`<p class="mute">${t('gNoSp')}</p>`}</div></section>`}
+ // ghi chú dữ liệu: chỉ hiện điều đang ảnh hưởng tới số trên màn hình
+ const vg=ok=>rt.k.filter(v=>!v.hide&&!ok(v.name)).map(v=>v.name).join(', '),gc=[];
+ if(!x.sp||!x.asm)gc.push(t('gN12'));else if(!x.kc&&x.past)gc.push(t('gNsp',x.spN,x.past));else if(x.kc&&x.spN<x.co)gc.push(t('gNsp2',x.spN,x.co));
+ if(tab!=='td'){if(x.okM&&vg(x.vm))gc.push(esc(t('gNm2',vg(x.vm))));if(x.okY&&vg(x.vy))gc.push(esc(t('gNv2',vg(x.vy))));if(x.okY&&x.py[0]<'2026-03-01')gc.push(t('gNy'))}
+ const na=x.asm?Object.values(rt.idx).filter(z=>z.lv===3&&z.par.no&&!z.hide).length:0;if(na&&tab!=='sp')gc.push(t('gNasm',na));
+ const opt=[];const wo=p=>{if(p.nv||p.hide)return;opt.push(`<option value="${esc(p.id)}"${p===n?' selected':''}>${'\u00a0\u00a0'.repeat(p.lv)}${p.lv>1&&!p.npp?['ASM','SS'][p.lv-2]+' ':''}${esc(nodeN(p))}</option>`);p.k.forEach(wo)};wo(rt);
+ return`<nav class="srail" aria-label="${t('gRail')}">${RAIL.map(([k,l,d])=>`<button data-st="${k}" class="${k===tab?'on':''}"${k===tab?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t(l)}</span></button>`).join('')}</nav>
+ <div class="spane"><div class="sbar"><h2>${t(RAIL.find(z=>z[0]===tab)[1])}</h2>${bar}<select id="sSc" aria-label="${t('gSc')}">${opt.join('')}</select></div>${gc.length?`<div class="snote" role="note">${gc.join(' ')}</div>`:''}<div class="sbody${cls}">${body}</div></div>`}
+function salesGo(id){const st=VS.sales,n=AGG.sales.rt.idx[id];if(!n)return;if(!n.nv){st.sel=id;return}   // nhân viên: mở đúng dòng trong bảng tăng trưởng
+ st.sel=n.par.id;st.tab='tt';st.q='';st.f='all';st.open.add(id+'#')}
+function salesClick(e){const st=VS.sales,b=e.target.closest('[data-x],[data-st],[data-lv],[data-f],[data-so],[data-go],[data-nh]');if(!b||e.target.closest('select,input'))return;const d=b.dataset;
+ if('x'in d){if(d.x===st.sel)return;st.open.has(d.x)?st.open.delete(d.x):st.open.add(d.x);st.lv=-1}
+ else if('st'in d){st.tab=d.st;store.set('rtmt_ds',d.st)}
+ else if('lv'in d){st.lv=+d.lv;st.q='';st.open=new Set(Object.values(AGG.sales.rt.idx).filter(n=>!n.nv&&n.lv<=st.lv).map(n=>n.id));if(st.sel!=='all'&&AGG.sales.rt.idx[st.sel].lv>st.lv)st.sel='all'}
+ else if('f'in d)st.f=d.f;else if('so'in d)st.so=d.so;else if('go'in d)salesGo(d.go);
+ else if('nh'in d){st.nh=d.nh;if(st.tab!=='sp'){st.tab='sp';st.open.add('#~'+d.nh)}}
+ renderView()}
 
 // ----- Cảnh báo: từ dữ liệu trong ngày, tại giờ đang xem -----
 const T0=525;                                        // 08:45: từ giờ này mới tính "chưa đi"
@@ -984,14 +1095,17 @@ function renderView(){if(VIEW==='admin')return vAdmin();const v=VIEW,pg=$('pg'),
  else{if(!LIVE)return card(t('needLiveH'),t('needLive'),`<button class="btn pri" data-live="1">${t('goLive')}</button>`);
   const x=AGG[v];if(!x)return card(t('loading'),'');if(x.err)return card(t(v==='route'?'tab2':'tab3'),esc(errTxt(x.err)),`<button class="btn" data-again="1">${t('retry')}</button>`);
   if(!x.rt.k.length)return card(t(v==='route'?'tab2':'tab3'),v==='route'?t('noAgg',dmy(x.wk[0]),dmy(x.end)):t('noAgg',dmy(x.a),dmy(x.ngay)));x.rt.name=t('all')}
- const old=[...pg.querySelectorAll('.pn')].map(e=>[e.scrollTop,e.scrollLeft]),same=pg.className===v;   // vẽ lại vẫn giữ chỗ đang cuộn
+ const o=document.activeElement,oq=o&&o.id==='sQ'?[o.selectionStart,o.selectionEnd]:null,sub=v==='sales'?VS.sales.tab:'';
+ const old=[...pg.querySelectorAll('.pn')].map(e=>[e.scrollTop,e.scrollLeft]),same=pg.className===v&&(pg.dataset.sub||'')===sub;pg.dataset.sub=sub;   // vẽ lại vẫn giữ chỗ đang cuộn
  pg.className=v;pg.innerHTML=v==='route'?vRoute(AGG.route):v==='sales'?vSales(AGG.sales):vAlert();
- if(same)[...pg.querySelectorAll('.pn')].forEach((e,i)=>{if(old[i])[e.scrollTop,e.scrollLeft]=old[i]})}
+ if(same)[...pg.querySelectorAll('.pn')].forEach((e,i)=>{if(old[i])[e.scrollTop,e.scrollLeft]=old[i]});
+ if(oq&&$('sQ')){$('sQ').focus();$('sQ').setSelectionRange(...oq)}}
 
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('pg').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
  if(q('[data-live]'))return startLive();
  if(q('[data-again]')){AGG[VIEW]=null;return loadView()}
+ if(VIEW==='sales')return salesClick(e);
  if(b=q('[data-b]')){VS.route.base=b.dataset.b;return renderView()}
  if(b=q('[data-t]')){setT(+b.dataset.t);return manual()}
  if(b=q('[data-copy]')){let ok=true;try{await navigator.clipboard.writeText($('msg').textContent)}catch(x){const g=getSelection();g.selectAllChildren($('msg'));ok=document.execCommand('copy')}
@@ -1002,14 +1116,21 @@ $('pg').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
   if(n.k.length&&b.tagName==='TR'&&(e.target.classList.contains('tw')||n.id===st.sel)){st.open.has(n.id)?st.open.delete(n.id):st.open.add(n.id);if(!e.target.classList.contains('tw')||n.id===st.sel)return renderView();return renderView()}
   st.sel=n.id;for(let p=n;p;p=p.par)if(p.k.length)st.open.add(p.id);renderView()}});
 
+$('pg').addEventListener('change',e=>{if(e.target.id==='sSc'){salesGo(e.target.value);renderView()}});
+$('pg').addEventListener('input',e=>{if(e.target.id==='sQ'){VS.sales.q=e.target.value;renderView()}});
+
 // Excel của từng tab
-function viewSheet(){const v=VIEW,L=D[LANG].lv,path=n=>{const a=['','',''];for(let p=n;p;p=p.par)if(p.lv)a[p.lv-1]=p.name;return a};let a,fm={};
+function viewSheet(){const v=VIEW,L=D[LANG].lv,path=n=>{const a=['','',''];for(let p=n;p;p=p.par)if(p.lv)a[p.lv-1]=p.name;return a};let a,sp=null,fm={};
  if(v==='route'){const x=AGG.route;a=[t('xR')];fm={9:'0.0%',10:'0.0%'};const w=n=>{if(!n.nv)return n.k.forEach(w);n.s.forEach((g,i)=>[1,2,3,4,5,6,0].forEach(d=>{const c=g[d];if(c.p||c.v)a.push([...path(n),n.nv,t('dow')[d],x.wk[i],c.p,c.v,c.o,c.v?c.o/c.v:null,c.p?c.o/c.p:null])}))};w(x.rt)}
- else if(v==='sales'){const x=AGG.sales,N=x.days.length,left=N-x.past;a=[t('xS')];fm={5:'#,##0',6:'#,##0',7:'#,##0',8:'0.0%',9:'0.0',10:'#,##0',11:'#,##0',12:'#,##0',13:'#,##0'};const w=n=>{if(n.hide)return;const s=n.s;a.push([L[n.lv],...path(n),n.nv||'',s.d,s.c,s.tg||null,s.tg?s.ct/s.tg:null,s.tg?100*(s.ct/s.tg-x.past/N):null,x.okM?s.pm:null,x.okY?s.py:null,s.tg&&left?Math.max(0,s.tg-s.ct)/left:null,s.tg?s.ct:null]);n.k.forEach(w)};w(x.rt)}
+ else if(v==='sales'){const x=AGG.sales,N=x.days.length,left=N-x.past,P=n=>{const a=['','','',''];for(let p=n;p;p=p.par)if(p.lv)a[p.lv-1]=nodeN(p);return a};
+  a=[t('xS')];fm={6:'#,##0',7:'#,##0',8:'#,##0',9:'0.0%',10:'0.0',11:'#,##0',12:'#,##0',13:'#,##0',14:'#,##0'};
+  const w=n=>{if(n.hide)return;const s=n.s;a.push([t('lv4')[n.lv],...P(n),n.nv||'',s.d,s.c,s.tg||null,s.tg?s.ct/s.tg:null,s.tg?100*(s.ct/s.tg-x.past/N):null,s.nm?s.pm2:null,s.ny?s.py2:null,s.tg&&left?Math.max(0,s.tg-s.ct)/left:null,s.tg?s.ct:null]);n.k.forEach(w)};w(x.rt);
+  if(x.kc){sp=[t('xP')];const z=n=>{if(!n.nv)return n.k.forEach(z);nhanOf(n).forEach(b=>b.sku.forEach(k=>sp.push([...P(n),n.nv,b.n,k.ma,k.n,k.v[0],x.km&&n.s.nm?k.v[2]:null,x.ky&&n.s.ny?k.v[4]:null])))};z(x.rt)}}
  else{a=[t('xA')];teams().forEach(q=>q.h.forEach(n=>a.push([...path(n),n.nv,n.s.vIn,n.s.plan,due(n),workFrac(T)?fcast(n):null,hm(lastV(n.nv)),stTxt(n.s)])))}
  const ws=XLSX.utils.aoa_to_sheet(a);for(let r=1;r<a.length;r++)for(const c in fm){const k=ws[XLSX.utils.encode_cell({r,c:+c})];if(k&&k.t==='n')k.z=fm[c]}
- ws['!cols']=a[0].map((h,i)=>({wch:Math.max(10,Math.min(26,h.length+2,i<4?26:99))}));ws['!autofilter']={ref:ws['!ref']};return{ws,rows:a}}
-function exportView(){if($('xls').disabled)return;const{ws}=viewSheet(),wb=XLSX.utils.book_new(),nm={route:'Tuyen_MCP',sales:'Doanh_so',alert:'Canh_bao'}[VIEW];XLSX.utils.book_append_sheet(wb,ws,nm);
+ ws['!cols']=a[0].map((h,i)=>({wch:Math.max(10,Math.min(26,h.length+2,i<4?26:99))}));ws['!autofilter']={ref:ws['!ref']};return{ws,rows:a,sp}}
+function exportView(){if($('xls').disabled)return;const{ws,sp}=viewSheet(),wb=XLSX.utils.book_new(),nm={route:'Tuyen_MCP',sales:'Doanh_so',alert:'Canh_bao'}[VIEW];XLSX.utils.book_append_sheet(wb,ws,nm);
+ if(sp){const w2=XLSX.utils.aoa_to_sheet(sp);w2['!cols']=sp[0].map((h,i)=>({wch:i===7?40:16}));w2['!autofilter']={ref:w2['!ref']};XLSX.utils.book_append_sheet(wb,w2,'Nhan_SKU')}
  XLSX.writeFile(wb,`RTM_Tower_${nm}_${(LIVE?DAY:DAYS.split('/').reverse().join('')).replace(/-/g,'')}.xlsx`)}
 
 // ===== Khởi động =====
