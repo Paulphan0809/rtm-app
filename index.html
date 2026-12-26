@@ -858,8 +858,8 @@ async function tai(v){const ngay=DAY,ok=src.lan_ok_cuoi||'',key=ngay+'|'+(v==='y
  const my=sq[v]=(sq[v]||0)+1,ve=()=>{if(VIEW==='ov'?root:CAN(VIEW).includes(v))renderView()};if(AGG[v]&&AGG[v].ngay!==ngay)AGG[v]=null;ve();
  try{const x={key,ngay,end:endDay()},phu=z=>{if(z.code==='eExp')throw z;return null};   // phần phụ lỗi hoặc máy chủ chưa có: bỏ phần đó, vẫn hiện phần chính
   if(v==='route'){const mon=dAdd(x.end,-((dowOf(x.end)+6)%7));x.wk=[21,14,7,0].map(k=>dAdd(mon,-k));
-   const[rows,ds,hv,asm]=await Promise.all([rpc('tong_vieng_tham',x.wk[0],x.end),rpc('tong_doanh_so',x.wk[0],x.end).catch(phu),rpc('hanh_vi',x.wk[0],x.end).catch(phu),all('ss_asm?select=ma_ss,ma_asm,ten_asm&order=ma_ss').catch(phu)]);
-   x.rows=rows;x.asm=asm;x.hv=hv;x.dsd=ds?ds.dong:[];x.dsr={};x.dsd.forEach(([d,nv,,,t])=>{(x.dsr[nv]=x.dsr[nv]||Array(7).fill(0))[dowOf(d)]+=t});x.rt=x.full=routeTree(rows,x)}
+   const[rows,ds,hv,asm]=await Promise.all([rpc('tong_vieng_tham',x.wk[0],x.end),rpc('tong_doanh_so',x.wk[0],x.end).catch(phu),rpc('hanh_vi',x.wk[0],x.end).catch(z=>{x.hvLoi=z;return phu(z)}),all('ss_asm?select=ma_ss,ma_asm,ten_asm&order=ma_ss').catch(phu)]);
+   x.rows=rows;x.asm=asm;x.hv=hv;if(x.hvLoi&&x.hvLoi.code!=='e07')x.key=null;x.dsd=ds?ds.dong:[];x.dsr={};x.dsd.forEach(([d,nv,,,t])=>{(x.dsr[nv]=x.dsr[nv]||Array(7).fill(0))[dowOf(d)]+=t});x.rt=x.full=routeTree(rows,x)}
   else if(v==='year')await taiNam(x);
   else{const a=m1(ngay),e=monEnd(ngay);x.a=a;[x.pm,x.py]=[back1(x.end<a?a:x.end,1),back1(x.end<a?a:x.end,12)];
    const sp=(...p)=>rpc('tong_sp_ky',...p).catch(phu);
@@ -1193,7 +1193,7 @@ function hvPT(x){const m=hvGoc(x);skuDon=x.skuDon;const st=VS.route,du=nv=>{cons
  // việc ưu tiên của 1 SR: chỉ số kém nhóm bán tốt nhất ít nhất nửa độ trải của cả nhóm; chỉ số có liên hệ rõ được ưu tiên, liên hệ rõ mà ngược chiều thì bỏ
  const viec=s=>HV.map(([k,tot],i)=>{if(s[k]==null||moc[k]==null||!iq[k])return null;const g=tot*(moc[k]-s[k])/iq[k],q=[tq[i].ds,tq[i].sr].filter(z=>z&&z.ro),ng=q.some(z=>z.r*tot<0),th=q.filter(z=>z.r*tot>0);if(g<.5||ng)return null;return{k,i,g:g*(1+Math.max(0,...th.map(z=>Math.abs(z.r)))),th:th.length>0,cu:s[k],m2:(s[k]+moc[k])/2,m4:moc[k]}}).filter(Boolean).sort((a,b)=>b.g-a.g);
  return{m,tat,mau,mS,tq,moc,viec,du,top}}
-function vHanhVi(x,n){if(!x.hv)return`<div class="gr">${chNo(W2('Chưa có số hành vi','No behaviour data'),W2('Máy chủ chưa có phần này. Cần chạy file 14_nam_va_hanh_vi.sql trên Supabase (làm 1 lần).','Run 14_nam_va_hanh_vi.sql on Supabase (once).'))}</div>`;
+function vHanhVi(x,n){if(!x.hv&&x.hvLoi&&x.hvLoi.code!=='e07')return`<div class="gr">${chNo(W2('Máy chủ chưa trả kịp số hành vi','The server did not return behaviour data in time'),W2('Bấm sang trang khác rồi quay lại để thử lần nữa. Lỗi: ','Open another page and come back to try again. Error: ')+errTxt(x.hvLoi))}</div>`;if(!x.hv)return`<div class="gr">${chNo(W2('Chưa có số hành vi','No behaviour data'),W2('Máy chủ chưa có phần này. Cần chạy file 14_nam_va_hanh_vi.sql trên Supabase (làm 1 lần).','Run 14_nam_va_hanh_vi.sql on Supabase (once).'))}</div>`;
  const P=hvPT(x),l=nvsOf(n).filter(v=>P.m[v]),z=hvGop(P.m,l),s=hvSo(z),b=z.a.slice(9),nh=['< 3','3–5','5–10','10–20','≥ 20'],tl=[0,1,2,3,4].map(i=>b[2*i]?100*b[2*i+1]/b[2*i]:0),F=Object.fromEntries(HV.map((h,i)=>[h[0],h])),so=(k,v)=>v==null?'–':F[k][3](v),h2=dmy(dAdd(x.end,14)),h4=dmy(dAdd(x.end,28)),tenN=n.nv?`${n.name}`:n.lv?n.name:x.rt.name;
  if(!l.length||!z.a[2])return`<div class="gr">${chNo(W2('Chưa có số đo thời gian','No time data'),W2('Phạm vi này chưa có lượt ghé có giờ vào và ra trong kỳ.','No visits with check-in and check-out here.'))}</div>`;
  const ss=(k)=>P.moc[k]==null||s[k]==null?'–':so(k,P.moc[k]);
